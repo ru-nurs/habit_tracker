@@ -3,7 +3,7 @@ from models.habit import Habit, user_serializer
 import time
 from data.connection_to_db import save_habit_to_db, delete_habit, get_name_by_id, list_habits, update_habit
 from data.conn_to_db_logs import complete_habit, list_habit_logs
-
+from functions.stats import calculate_habit_stats
 
 def all_commands(app: typer.Typer):
 
@@ -13,8 +13,6 @@ def all_commands(app: typer.Typer):
         habit = Habit(name, description, frequency, date)
 
         save_habit_to_db(**user_serializer(habit))
-
-
 
     @app.command(name="list")
     def _list():
@@ -46,4 +44,9 @@ def all_commands(app: typer.Typer):
         habit_logs = list_habit_logs()
         for log in habit_logs:
             print(log)
+
+    @app.command()
+    def stats(habit_name: str):
+        calculate_habit_stats(habit_name)
+
 

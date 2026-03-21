@@ -1,4 +1,3 @@
-
 import typer
 from functions.habit_functions import all_commands
 from data.connection_to_db import main as db_setup

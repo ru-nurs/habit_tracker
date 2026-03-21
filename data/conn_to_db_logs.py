@@ -81,3 +81,20 @@ def list_habit_logs():
     except Exception as e:
         print('Ошибка при получении данных из таблицы habits_logs (list_habit_logs):', e)
         sys.exit(1)
+
+def get_all_logs_by_name(habit_name: str):
+    engine = do_engine()
+
+    try:
+        ensure_table_exists(engine)
+
+        with engine.begin() as conn:
+            result = conn.execute(text(
+                "SELECT habit_id, habit_name, completion_date FROM public.habits_logs WHERE habit_name = :habit_name ORDER BY completion_date"), {'habit_name': habit_name})
+            logs = result.fetchall()
+            return logs
+
+    except Exception as e:
+        print('Ошибка при получении данных из таблицы habits_logs (get_all_logs_by_name):', e)
+        sys.exit(1)
+
